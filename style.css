@@ -1,0 +1,164 @@
+/* ================================
+   OGS Studio Custom Styles
+   ================================ */
+
+/* ---------- PROJECT CARD LAYOUT FIX ---------- */
+.project-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  cursor: pointer;
+  overflow: hidden;
+  transition: var(--transition);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.7),
+              0 0 20px rgba(217,70,239,0.3);
+}
+
+/* ---------- IMAGE / VIDEO WRAPPER ---------- */
+.project-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #111;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ---------- MEDIA ELEMENTS ---------- */
+.project-img img,
+.project-img video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease, filter 0.5s ease;
+  filter: brightness(0.9);
+}
+
+.project-card:hover .project-img img,
+.project-card:hover .project-img video {
+  transform: scale(1.1);
+  filter: brightness(1);
+}
+
+/* ---------- PROJECT INFO SECTION ---------- */
+.project-info {
+  padding: 1.2rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.project-info h3 {
+  font-size: 1.2rem;
+  color: #fff;
+  font-weight: 600;
+}
+
+.project-info p {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.5;
+}
+
+.project-info a {
+  color: #38bdf8;
+  font-weight: 600;
+  margin-top: 0.3rem;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.project-info a:hover {
+  color: #a855f7;
+}
+
+
+.project-card:hover .project-info {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* 🔹 Smooth entry animation (optional) */
+.animate-fade {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 🔹 Responsive Fix (Mobile) */
+@media (max-width: 768px) {
+  .project-img {
+    height: 180px;
+  }
+  .project-info {
+    font-size: 0.9rem;
+  }
+}
+/* 🔧 Make image project same height as video ones */
+.project-card .project-img {
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.project-card .project-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+/* Keep hover effect consistent */
+.project-card:hover .project-img img {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+.project-card:hover {
+  box-shadow: 0 0 20px rgba(173, 94, 239, 0.2);
+}
+/* === Force Image Cards Same Size as Video Cards === */
+.project-card .project-img,
+.project-card .project-img img,
+.project-card .project-img video {
+  width: 100% !important;
+  height: 220px !important;
+  object-fit: cover !important;
+  border-radius: 12px;
+  display: block;
+}
+
+/* Optional: keep spacing & hover consistent */
+.project-card {
+  overflow: hidden;
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
